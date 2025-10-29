@@ -1,1 +1,1 @@
-# 38-4 React Developer Tool, Chrome extension, Refactor add to Cart
+# 38-5 Sync State in multiple route, calculate total price in review page

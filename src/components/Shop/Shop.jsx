@@ -1,14 +1,25 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import fakeData from "../../fakeData/fakeData";
 import './Shop.css';
 import Product from "../Product/Product";
 import Cart from "../Cart/Cart";
-import {addToCart} from '../../utilities/fakedb.js';
+import {addToCart, getDataBaseCart} from '../../utilities/fakedb.js';
 
 const Shop = () => {
     const first10 = fakeData.slice(0, 10);
     const [products] = useState(first10);
     const [cart, setCart] = useState([]);
+
+    useEffect(()=>{
+        const savedCart = getDataBaseCart();
+        const productKeys = Object.keys(savedCart);
+        const previousCart = productKeys.map(key => {
+            const product = first10.find(pd => pd.key === key);
+            product.quantity = savedCart[key];
+            return product;
+        });
+        setCart(previousCart)
+    }, [])
 
     const handleAddProduct = (product) => {
         const toBeAddedKey = product.key;
