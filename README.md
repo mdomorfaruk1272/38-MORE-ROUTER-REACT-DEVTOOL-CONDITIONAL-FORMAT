@@ -1,1 +1,1 @@
-# 38-3 Share components among multiple routes, share data on cart
+# 38-4 React Developer Tool, Chrome extension, Refactor add to Cart
