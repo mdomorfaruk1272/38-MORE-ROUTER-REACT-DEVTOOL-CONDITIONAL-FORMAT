@@ -8,6 +8,7 @@ const Cart = (props) => {
     for(let i = 0; i < cart.length; i++){
         const product = cart[i];
         total = total + (product.price * product.quantity);
+
     }
     let shipping = 0;
     if(total > 35){
@@ -23,6 +24,7 @@ const Cart = (props) => {
         const precision = num.toFixed(2);
         return Number(precision);
     }
+    console.log(props.children);
     return (
         <div>
             <h4>Order Summary</h4>
@@ -32,9 +34,9 @@ const Cart = (props) => {
             <p><small>Tax = VAT: {tax}</small></p>
             <p>Total Price: {grandTotal}</p>
             <br />
-            <Link to='/review'>
-            <button className="main-button">Review Order</button>
-            </Link>
+            {
+                props.children
+            }
         </div>
     );
 };
