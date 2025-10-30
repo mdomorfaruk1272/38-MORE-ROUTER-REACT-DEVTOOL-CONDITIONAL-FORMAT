@@ -11,7 +11,7 @@ const ProductDetail = () => {
    
     return (
         <div>
-            <h1>{productKey} Product Detail Coming Soooooooooooooon...</h1>
+            <h1>Your Product Details.</h1>
             <Product showAddToCart={false} product={product}></Product>
         </div>
     );

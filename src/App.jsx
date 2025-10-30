@@ -5,11 +5,15 @@ import NotFound from './components/NotFound/NotFound.jsx';
 import ProductDetail from './components/ProductDetail/ProductDetail.jsx';
 import Review from './components/Review/Review.jsx';
 import Shop from './components/Shop/Shop.jsx';
+import Setting from './components/Setting/Setting.jsx';
+import Profile from './components/Profile/Profile.jsx';
 import { BrowserRouter as Router, Route, Routes } from 'react-router';
 
 function App() {
+  
   return (
     <div>
+
       <Header></Header>
     <Router>
       <Routes>
@@ -18,6 +22,9 @@ function App() {
         <Route path='/inventory' Component={Inventory}></Route>
         <Route exact path='/' Component={Shop}></Route>
         <Route path='/product/:productKey' Component={ProductDetail}></Route>
+        <Route path='/profile' Component={Profile}>
+          <Route path='setting' Component={Setting}></Route>
+        </Route>
         <Route exact path='*' Component={NotFound}></Route>
       </Routes>
     </Router>
